@@ -13,10 +13,6 @@ Fall 2016
 
 
 
-    '\nCreated by xzy385\nSignal Processing flow testing\nUniversity of Texas at San Antonio\nFall 2016\n\n'
-
-
-
 
 ```python
 from __future__ import division
@@ -151,20 +147,12 @@ plt.show()
 ```
 
 
-<<<<<<< HEAD
-[[Images\output_5_0.png]]
+[[Images/output_5_0.png]]
 
 
 
-[[Images\output_5_1.png]]
-=======
+[[Images/output_5_1.png]]
 
-[[Images/output_4_0.png]]
-
-
-
-[[Images/output_4_1.png]]
->>>>>>> origin/master
 
 
 ```python
@@ -181,19 +169,14 @@ plt.show()
 ```
 
 
-<<<<<<< HEAD
 
-[[Images\output_6_0.png]]
-
+[[Images/output_6_0.png]]
 
 
-[[Images\output_6_1.png]]
-=======
-[[Images/output_5_0.png]]
+
+[[Images/output_6_1.png]]
 
 
-[[Images/output_5_1.png]]
->>>>>>> origin/master
 
 
 
@@ -217,7 +200,7 @@ plt.show()
 ```
 
 
-[[Images\output_7_0.png]]
+[[Images/output_7_0.png]]
 
 
 
@@ -235,7 +218,7 @@ plt.show()
 
 
 
-[[Images\output_8_0.png]]
+[[Images/output_8_0.png]]
 
 
 
@@ -254,7 +237,7 @@ plt.show()
 ```
 
 
-[[Images\output_9_0.png]]
+[[Images/output_9_0.png]]
 
 
 
@@ -268,5 +251,5 @@ plt.show()
 
 
 
-[[Images\output_10_0.png]]
+[[Images/output_10_0.png]]
 
