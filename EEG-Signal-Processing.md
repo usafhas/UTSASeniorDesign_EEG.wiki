@@ -133,12 +133,12 @@ plt.show()
 ```
 
 
-![png](Images\output_4_0.png)
+
+[[Images/output_4_0.png]]
 
 
 
-![png](Images\output_4_1.png)
-
+[[Images/output_4_1.png]]
 
 
 ```python
@@ -155,11 +155,10 @@ plt.show()
 ```
 
 
-![png](Images\output_5_0.png)
+[[Images/output_5_0.png]]
 
 
-
-![png](Images\output_5_1.png)
+[[Images\output_5_1.png]]
 
 
 
