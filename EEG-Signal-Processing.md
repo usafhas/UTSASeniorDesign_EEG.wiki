@@ -117,11 +117,11 @@ def Mpsd(M,Fs):
 Fs = 128.0	
 WS = 15 # window size variable
 t= np.arange(0,WS*Fs)*1/Fs
-s1_happy = np.load('C:\\Users\\Heath\\Google Drive\\UTSA\\05_Fall 16\\Senior Design\\EEG_Project_Code\\CODENAME_Duthess\\Data\\Training\\happyW{0}.npy'.format(WS))
-s1_angry = np.load('C:\\Users\\Heath\\Google Drive\UTSA\\05_Fall 16\\Senior Design\\EEG_Project_Code\\CODENAME_Duthess\\Data\\Training\\angryW{0}.npy'.format(WS))
-s1_sad = np.load('C:\\Users\\Heath\\Google Drive\UTSA\\05_Fall 16\\Senior Design\\EEG_Project_Code\\CODENAME_Duthess\\Data\\Training\\normW{0}.npy'.format(WS))
+s1_happy = np.load('\\Data\\Training\\happyW{0}.npy'.format(WS))
+s1_angry = np.load('\\Data\\Training\\angryW{0}.npy'.format(WS))
+s1_sad = np.load('\\Data\\Training\\normW{0}.npy'.format(WS))
 
-m1 = np.load('C:\\Users\\Heath\\Google Drive\\UTSA\\05_Fall 16\\Senior Design\\EEG_Project_Code\\CODENAME_Duthess\\'+s1_happy[1]+'.npy')
+m1 = np.load(s1_happy[1]+'.npy')
 plt.figure()
 plt.plot(t,m1[1,:])
 plt.title('DEAP Raw')
