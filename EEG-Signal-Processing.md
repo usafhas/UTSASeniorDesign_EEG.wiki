@@ -133,11 +133,11 @@ plt.show()
 ```
 
 
-![png](output_4_0.png)
+![png](Images\output_4_0.png)
 
 
 
-![png](output_4_1.png)
+![png](Images\output_4_1.png)
 
 
 
@@ -155,11 +155,11 @@ plt.show()
 ```
 
 
-![png](output_5_0.png)
+![png](Images\output_5_0.png)
 
 
 
-![png](output_5_1.png)
+![png](Images\output_5_1.png)
 
 
 
