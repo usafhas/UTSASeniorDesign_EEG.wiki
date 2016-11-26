@@ -151,11 +151,20 @@ plt.show()
 ```
 
 
+<<<<<<< HEAD
 [[Images\output_5_0.png]]
 
 
 
 [[Images\output_5_1.png]]
+=======
+
+[[Images/output_4_0.png]]
+
+
+
+[[Images/output_4_1.png]]
+>>>>>>> origin/master
 
 
 ```python
@@ -172,12 +181,19 @@ plt.show()
 ```
 
 
+<<<<<<< HEAD
 
 [[Images\output_6_0.png]]
 
 
 
 [[Images\output_6_1.png]]
+=======
+[[Images/output_5_0.png]]
+
+
+[[Images/output_5_1.png]]
+>>>>>>> origin/master
 
 
 
