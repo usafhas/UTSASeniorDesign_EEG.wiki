@@ -1,6 +1,24 @@
 
 
 ```python
+"""
+Created by xzy385
+Signal Processing flow testing
+University of Texas at San Antonio
+Fall 2016
+
+"""
+```
+
+
+
+
+    '\nCreated by xzy385\nSignal Processing flow testing\nUniversity of Texas at San Antonio\nFall 2016\n\n'
+
+
+
+
+```python
 from __future__ import division
 from scipy import signal
 from sklearn import preprocessing
@@ -117,11 +135,11 @@ def Mpsd(M,Fs):
 Fs = 128.0	
 WS = 15 # window size variable
 t= np.arange(0,WS*Fs)*1/Fs
-s1_happy = np.load('C:\\Users\\Heath\\Google Drive\\UTSA\\05_Fall 16\\Senior Design\\EEG_Project_Code\\CODENAME_Duthess\\Data\\Training\\happyW{0}.npy'.format(WS))
-s1_angry = np.load('C:\\Users\\Heath\\Google Drive\UTSA\\05_Fall 16\\Senior Design\\EEG_Project_Code\\CODENAME_Duthess\\Data\\Training\\angryW{0}.npy'.format(WS))
-s1_sad = np.load('C:\\Users\\Heath\\Google Drive\UTSA\\05_Fall 16\\Senior Design\\EEG_Project_Code\\CODENAME_Duthess\\Data\\Training\\normW{0}.npy'.format(WS))
+s1_happy = np.load('\\Data\\Training\\happyW{0}.npy'.format(WS))
+s1_angry = np.load('\\Data\\Training\\angryW{0}.npy'.format(WS))
+s1_sad = np.load('\\Data\\Training\\normW{0}.npy'.format(WS))
 
-m1 = np.load('C:\\Users\\Heath\\Google Drive\\UTSA\\05_Fall 16\\Senior Design\\EEG_Project_Code\\CODENAME_Duthess\\'+s1_happy[1]+'.npy')
+m1 = np.load(s1_happy[1]+'.npy')
 plt.figure()
 plt.plot(t,m1[1,:])
 plt.title('DEAP Raw')
@@ -133,12 +151,11 @@ plt.show()
 ```
 
 
-![png](output_4_0.png)
+[[Images\output_5_0.png]]
 
 
 
-![png](output_4_1.png)
-
+[[Images\output_5_1.png]]
 
 
 ```python
@@ -155,14 +172,85 @@ plt.show()
 ```
 
 
-![png](output_5_0.png)
+
+[[Images\output_6_0.png]]
 
 
 
-![png](output_5_1.png)
+[[Images\output_6_1.png]]
 
 
 
 ```python
+#%%  Raw Brain Rhythm 8 buffer data
+raw15 = np.load('\\Data\\Training\\Raw\\BR8\\buffer_W15.npy')*1e-8
+raw10 = np.load('\\Data\\Training\\Raw\\BR8\\buffer_W15.npy')
 
+rd15 = DEAP_process(raw15,Fs)
+plt.figure()
+plt.subplot(3,1,1)
+plt.plot(t,m1[1,:],color='b')
+plt.title('DEAP Raw')
+plt.subplot(3,1,2)
+plt.plot(t,raw15[1,:],color='r')
+plt.title('BR8 Raw')
+plt.subplot(3,1,3)
+plt.plot(t,rd15[1,:],color='g')
+plt.title('BR8 DEAP Blind Source')
+plt.show()
 ```
+
+
+[[Images\output_7_0.png]]
+
+
+
+```python
+rp15 = preprocess(rd15,Fs)
+plt.figure()
+plt.subplot(2,1,1)
+plt.plot(t,m2[1,:],color='b')
+plt.title('DEAP Preprocess')
+plt.subplot(2,1,2)
+plt.plot(t,rp15[1,:],color='r')
+plt.title('BR8 Preprocess')
+plt.show()
+```
+
+
+
+[[Images\output_8_0.png]]
+
+
+
+```python
+raw15f, raw15p = Mpsd(raw15,Fs)
+rd15f, rd15p = Mpsd(rd15,Fs)
+rp15f, rp15p = Mpsd(rp15,Fs)
+
+plt.figure()
+plt.title('Power Spectrum')
+plt.plot(m3f,m3p[1,:],color='b',label='DEAP Raw PSD')
+plt.plot(m3f,raw15p[1,:],color='r',label='BR8 Raw')
+plt.plot(m3f,rd15p[1,:],color='g',label='BR8 DEAP processed PSD')
+plt.legend()
+plt.show()
+```
+
+
+[[Images\output_9_0.png]]
+
+
+
+```python
+plt.figure()
+plt.plot(m3f2,m3p2[1,:],color='b',label='DEAP Processed PSD')
+plt.plot(m3f,rp15p[1,:],color='r',label='BR8 Processed PSD')
+plt.legend()
+plt.show()
+```
+
+
+
+[[Images\output_10_0.png]]
+
