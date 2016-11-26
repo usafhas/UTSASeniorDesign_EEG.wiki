@@ -484,9 +484,9 @@ def hfd_valarous(M):
 
 
 ```python
-m4 = np.load('C:/Users/Heath/Google Drive/UTSA/05_Fall 16/Senior Design/EEG_Project_Code/CODENAME_Duthess'+s1_happy[2]+'.npy')
-n4 = np.load('C:/Users/Heath/Google Drive/UTSA/05_Fall 16/Senior Design/EEG_Project_Code/CODENAME_Duthess'+s1_angry[2]+'.npy')
-n5 = np.load('C:/Users/Heath/Google Drive/UTSA/05_Fall 16/Senior Design/EEG_Project_Code/CODENAME_Duthess'+s1_angry[3]+'.npy')
+m4 = np.load(s1_happy[2]+'.npy')
+n4 = np.load(s1_angry[2]+'.npy')
+n5 = np.load(s1_angry[3]+'.npy')
 
 arous,val = hfd_valarous(rp15)
 print "Arousal = %f , Valence = %f" %(arous,val)
