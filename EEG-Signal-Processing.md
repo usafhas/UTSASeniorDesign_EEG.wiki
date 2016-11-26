@@ -1,0 +1,168 @@
+
+
+```python
+from __future__ import division
+from scipy import signal
+from sklearn import preprocessing
+from sklearn import naive_bayes
+import numpy as np
+import matplotlib.pyplot as plt
+import scipy.integrate as integrate
+import peakutils
+from scipy.stats import threshold
+import scipy
+from sklearn.decomposition import KernelPCA
+from sklearn.decomposition import PCA
+from sklearn.decomposition import SparsePCA
+from sklearn.decomposition import FastICA
+from sklearn.decomposition import TruncatedSVD
+%matplotlib inline
+```
+
+
+```python
+def DEAP_process(Live_matrix,Fs):
+    Live_matrix = Live_matrix[0:8,:]
+    nyq = 0.5*Fs
+    low = 4.0/nyq
+    high = 45.0/nyq
+    b = signal.firwin(61,[4.0, 45.0],pass_zero=False,window='hamming',nyq=64.0)
+#    b,a = signal.butter(4, [low, high], btype='bandpass',analog = False)    # 9th order bandstop filtering 50-60 hz
+    Mpre = signal.lfilter(b,1.0,Live_matrix, axis=1)
+#    np.array([np_convolve(xi, b, mode='valid') for xi in x])
+
+        
+    ica = FastICA()
+    S_ = ica.fit_transform(Mpre)  # Reconstruct signals
+    A_ = ica.mixing_
+    A_=A_.T
+    
+    # Remove baseline of the signals
+    x,y = np.shape(A_)
+    A = np.zeros((x,y))
+    for i in range(0,x):
+        base = np.mean(A_,axis=1)
+        A[i,:] = A_[i,:]-base[i]
+    
+    return A
+```
+
+
+```python
+def preprocess(M,Fs): 
+    """ Preprocessing of the signal 
+    First: Perform a high pass filter to get rid of any dc or signals below 1 Hz
+    apply a Bandstop filter for A/C noise between 50-60 Hz
+    Normalize the matrix setting all values between -1 and 1 
+    """
+    # http://scikit-learn.org/stable/modules/preprocessing.html
+    nyq = 0.5*Fs
+    # use hoffman filter
+	# https://sccn.ucsd.edu/svn/software/tags/EEGLAB7_0_0_2beta/functions/popfunc/pop_eegfilt.m
+	# pop_eegfilt https://github.com/widmann/firfilt/blob/master/pop_eegfiltnew.m
+	# Hamming window filt order +1
+    b = signal.firwin(65,[4.0],pass_zero=False,window='hamming',nyq=64.0)
+	# b = firws(order, cutoff/nyq, windowarray)
+    Mfilt = signal.lfilter(b,1.0,M,axis=1)
+
+    # remove Baseline of signal
+    Mfilt = signal.detrend(Mfilt, axis=1)
+    
+    # Bandstop filter
+    bb = signal.firwin(65,[50.0, 60.0],window='hamming',nyq=64.0)
+    
+#    low = 50.0/nyq
+#    high = 64.0/nyq    
+    Mpre = signal.lfilter(bb,1.0,Mfilt,axis=1)
+   
+    # normalized Matrix M
+    #sklearn.preprocessing.maxabs_scale
+#    mm = np.max(Mpre)
+#    mi = np.min(Mpre)
+    x,y = np.shape(Mpre)
+    M_normalized=np.zeros((x,y))
+    for k in range(0,x):
+        
+        mm = np.max(Mpre[k,:])
+        mi = np.min(Mpre[k,:])
+        M_normalized[k,:] = (Mpre[k,:]-mi)/(mm-mi) # normalize to zero and 1
+        M_normalized[k,:] = (M_normalized[k,:]*2) -1 # change range from -1 to 1 range = 1--1 + min
+		#http://stackoverflow.com/questions/10364575/normalization-in-variable-range-x-y-in-matlab
+    if x == 9:
+        np.delete(M_normalized, (8), axis = 0)
+    #M_normalized[8,:] = 0
+    M_normalized = M_normalized[[0,1,2,3,5,6,7],:]  # remove C4 channel
+    
+    return M_normalized
+```
+
+
+```python
+def Mpsd(M,Fs):
+    psdf = []
+    psdx = []
+#    psdf, psdx = signal.periodogram(M, Fs, axis=1)
+	# https://docs.scipy.org/doc/scipy-0.18.1/reference/generated/scipy.signal.welch.html#scipy.signal.welch
+    # https://docs.scipy.org/doc/scipy-0.18.1/reference/generated/scipy.signal.hanning.html#scipy.signal.hanning
+	# hanning(M[, sym])	Return a Hann window.
+ 
+    win = signal.get_window('hanning',4*Fs)
+    psdf, psdx = signal.welch(M,Fs,window = win,nperseg=4*Fs, noverlap = 2*Fs,axis=1)
+    
+    return psdf, psdx
+```
+
+
+```python
+Fs = 128.0	
+WS = 15 # window size variable
+t= np.arange(0,WS*Fs)*1/Fs
+s1_happy = np.load('C:\\Users\\Heath\\Google Drive\\UTSA\\05_Fall 16\\Senior Design\\EEG_Project_Code\\CODENAME_Duthess\\Data\\Training\\happyW{0}.npy'.format(WS))
+s1_angry = np.load('C:\\Users\\Heath\\Google Drive\UTSA\\05_Fall 16\\Senior Design\\EEG_Project_Code\\CODENAME_Duthess\\Data\\Training\\angryW{0}.npy'.format(WS))
+s1_sad = np.load('C:\\Users\\Heath\\Google Drive\UTSA\\05_Fall 16\\Senior Design\\EEG_Project_Code\\CODENAME_Duthess\\Data\\Training\\normW{0}.npy'.format(WS))
+
+m1 = np.load('C:\\Users\\Heath\\Google Drive\\UTSA\\05_Fall 16\\Senior Design\\EEG_Project_Code\\CODENAME_Duthess\\'+s1_happy[1]+'.npy')
+plt.figure()
+plt.plot(t,m1[1,:])
+plt.title('DEAP Raw')
+m3f, m3p = Mpsd(m1,Fs)
+plt.figure()
+plt.plot(m3f,m3p[1,:])
+plt.title('DEAP Raw PSD')
+plt.show()
+```
+
+
+![png](output_4_0.png)
+
+
+
+![png](output_4_1.png)
+
+
+
+```python
+m2 = preprocess(m1,Fs)
+plt.figure()
+plt.plot(t,m2[1,:])
+plt.title('DEAP Process')
+m3f2, m3p2 = Mpsd(m2,Fs)
+plt.figure()
+#plt.semilogy(m3f2,m3p2[1,:])
+plt.plot(m3f2,m3p2[1,:])
+plt.title('DEAP Process PSD')
+plt.show()
+```
+
+
+![png](output_5_0.png)
+
+
+
+![png](output_5_1.png)
+
+
+
+```python
+
+```
