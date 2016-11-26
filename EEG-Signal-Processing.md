@@ -158,7 +158,7 @@ plt.show()
 [[Images/output_5_0.png]]
 
 
-[[Images\output_5_1.png]]
+[[Images/output_5_1.png]]
 
 
 
