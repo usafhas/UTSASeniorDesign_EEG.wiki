@@ -379,21 +379,19 @@ def abs_psd_feature(Live_matrix,Fs):
 
 ```python
 absfeat = abs_psd_feature(rp15,Fs)
+#'Fp1', 'Fp2', 'Fz', 'C3', 'C4', 'Pz', 'O1', 'O2', 'STI014'
+xtik = ['FP1A','FP1B','FP1D','FP1G','FP1T','FP2A','FP2B','FP2D','FP2G','FP2T','FZA','FZB','FZD','FZG','FZT','C3A','C3B','C3D','C3G','C3T','C4A','C4B','C4D','C4G','C4T','PZA','PZB','PZD','PZG','PZT','O1A','O1B','O1D','O1G','O1T','O2A','O2B','O2D','O2G','O2T']
 plt.figure()
 plt.title('Absolute Power in each band for each channel')
 xval = np.arange(1,np.size(absfeat)+1)
+plt.xticks(xval, xtik, rotation=90)
 plt.stem(xval,absfeat[0,:])
+plt.show()
 ```
 
 
 
-
-    <Container object of 3 artists>
-
-
-
-
-[[Images/output_14_1.png]]
+[[Images/output_14_0.png]]
 
 
 ```python
@@ -524,6 +522,39 @@ plt.show()
 
 
 [[Images/output_17_0.png]]
+
+
+```python
+from mpl_toolkits.mplot3d import Axes3D
+fig = plt.figure()
+ax = fig.gca(projection='3d')
+#y=np.array([0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0])
+y = np.ones((8,np.size(t)))
+x = t
+for k in range(8,0,-1):
+    ax.plot(x[:],y[k-1]*k, m2[k-1,:], label='parametric curve',zdir='z')
+    ax.set_ylabel('Channel')
+    ax.set_xlabel('time in seconds')
+    ax.set_zlabel('Amplitude uV')
+plt.show()
+    
+y2 = np.ones((8,np.size(m3f2)))    
+fig = plt.figure()
+ax = fig.gca(projection='3d')    
+for k in range(0,8):
+    ax.plot(m3f2[:],y2[k]*k, m3p2[k,:], label='parametric curve',zdir='z')
+    ax.set_ylabel('Channel')
+    ax.set_xlabel('Frequency')
+    ax.set_zlabel('Power')
+plt.show()
+```
+
+
+[[Images/output_18_0.png]]
+
+
+
+[[Images/output_18_1.png]]
 
 
 ```python
